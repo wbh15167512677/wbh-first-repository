@@ -1,25 +1,40 @@
 import java.util.*;
 
-class OrderedStream {
-    private final String[] stream;
-    private int ptr;
+class BrowserHistory {
+    private final List<String> history;
+    private int current;
+    private int last;
 
-    public OrderedStream(int n) {
-        stream = new String[n + 1];
-        ptr = 1;
+    public BrowserHistory(String homepage) {
+        history = new ArrayList<>();
+        history.add(homepage);
+
+        current = 0;
+        last = 0;
     }
 
-    public List<String> insert(int idKey, String value) {
-        stream[idKey] = value;
+    public void visit(String url) {
+        current++;
 
-        List<String> result = new ArrayList<>();
-
-        while (ptr < stream.length && stream[ptr] != null) {
-            result.add(stream[ptr]);
-            ptr++;
+     
+        if (current < history.size()) {
+            history.set(current, url);
+        } else {
+            history.add(url);
         }
 
-        return result;
+    
+        last = current;
+    }
+
+    public String back(int steps) {
+        current = Math.max(0, current - steps);
+        return history.get(current);
+    }
+
+    public String forward(int steps) {
+        current = Math.min(last, current + steps);
+        return history.get(current);
     }
 }
 
